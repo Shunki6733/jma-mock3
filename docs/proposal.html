@@ -1,0 +1,1251 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ご提案・お見積書｜審査報酬支払・組織請求 自動計算・照合システム
+    </title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        background: #ffffff;
+        color: #1a2b33;
+        font-family:
+          'Yu Gothic UI', 'YuGothic', 'Hiragino Kaku Gothic ProN', 'Meiryo',
+          sans-serif;
+        font-size: 9pt;
+        line-height: 1.5;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 14mm 11mm 14mm;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 2.8mm;
+        border-bottom: 1.8px solid #005e78;
+        margin-bottom: 3.6mm;
+      }
+
+      .header-left .eyebrow {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: #005e78;
+        letter-spacing: 0.02em;
+        margin-bottom: 1mm;
+      }
+
+      .header-left h1 {
+        font-size: 15.8pt;
+        font-weight: 700;
+        color: #004457;
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .header-right {
+        text-align: right;
+        font-size: 8.2pt;
+        color: #4f7482;
+        line-height: 1.48;
+        white-space: nowrap;
+        padding-left: 3mm;
+      }
+
+      /* Lead */
+      .lead {
+        font-size: 8.8pt;
+        line-height: 1.62;
+        color: #1a2b33;
+        margin-bottom: 3.8mm;
+      }
+
+      .lead strong {
+        color: #004457;
+        font-weight: 700;
+      }
+
+      /* KPI Cards */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3.5mm;
+        margin-bottom: 4.2mm;
+      }
+
+      .kpi-card {
+        background: #f7fbfd;
+        border: 1px solid #c5d8e0;
+        border-radius: 5px;
+        padding: 2.8mm 3.8mm;
+      }
+
+      .kpi-label {
+        font-size: 7.9pt;
+        color: #4f7482;
+        font-weight: 600;
+        margin-bottom: 0.8mm;
+      }
+
+      .kpi-value {
+        font-size: 13.2pt;
+        font-weight: 700;
+        color: #004c61;
+        line-height: 1.25;
+        margin-bottom: 0.8mm;
+      }
+
+      .kpi-sub {
+        font-size: 7.7pt;
+        color: #4f7482;
+      }
+
+      /* Section Heading */
+      .section {
+        margin-bottom: 4mm;
+      }
+
+      .section-title {
+        background: #eef6f9;
+        border-left: 3.5px solid #005e78;
+        padding: 1.6mm 3.2mm;
+        font-size: 10.2pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 2.6mm;
+      }
+
+      /* Step Flow */
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr 18px 1fr 18px 1fr;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .step-card {
+        background: #eef6f9;
+        border: 1.4px solid #005e78;
+        border-radius: 6px;
+        padding: 3.2mm 3.5mm;
+      }
+
+      .step-card.step-final {
+        background: #fbfefe;
+        border-width: 1px;
+      }
+
+      .step-title {
+        font-size: 8.9pt;
+        font-weight: 700;
+        color: #004c61;
+        margin-bottom: 1.5mm;
+      }
+
+      .step-body {
+        font-size: 8.2pt;
+        line-height: 1.56;
+        color: #1a2b33;
+      }
+
+      .step-body strong {
+        color: #004457;
+        font-weight: 700;
+      }
+
+      .flow-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #005e78;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      /* Scope 2-col */
+      .scope-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm;
+      }
+
+      .scope-box {
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 5px;
+        padding: 3.1mm 3.8mm;
+      }
+
+      .scope-heading {
+        font-size: 8.8pt;
+        font-weight: 700;
+        color: #004c61;
+        margin-bottom: 1.6mm;
+      }
+
+      .scope-list {
+        list-style: none;
+        font-size: 8.1pt;
+        line-height: 1.58;
+        color: #2d4049;
+      }
+
+      .scope-list li {
+        margin-bottom: 0.7mm;
+      }
+
+      .scope-list strong {
+        color: #1a2b33;
+        font-weight: 700;
+      }
+
+      /* Standard Table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+      }
+
+      th,
+      td {
+        border: 1px solid #c5d8e0;
+        padding: 2mm 2.8mm;
+        vertical-align: middle;
+      }
+
+      thead th {
+        background: #005e78;
+        color: #ffffff;
+        font-weight: 700;
+        text-align: left;
+        border-color: #0a738f;
+        font-size: 8.2pt;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #f7fbfd;
+      }
+
+      tbody tr:nth-child(odd) {
+        background: #ffffff;
+      }
+
+      .feature-table td:first-child {
+        width: 31%;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .feature-table td:last-child {
+        line-height: 1.54;
+        color: #1a2b33;
+      }
+
+      /* Mock Showcase Cards (Page 2: 3 rows) */
+      .mock-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 3.8mm;
+      }
+
+      .mock-row {
+        display: grid;
+        grid-template-columns: 112mm 1fr;
+        gap: 3.5mm;
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 6px;
+        padding: 2.8mm;
+        align-items: stretch;
+      }
+
+      .mock-frame {
+        border: 1px solid #b8d0d9;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mock-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .mock-desc {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .mock-badge {
+        display: inline-block;
+        align-self: flex-start;
+        background: #005e78;
+        color: #ffffff;
+        font-size: 7.2pt;
+        font-weight: 700;
+        padding: 0.6mm 2mm;
+        border-radius: 3px;
+        margin-bottom: 1.3mm;
+      }
+
+      .mock-title {
+        font-size: 9.4pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 1.4mm;
+        line-height: 1.3;
+      }
+
+      .mock-points {
+        list-style: none;
+        font-size: 7.9pt;
+        line-height: 1.54;
+        color: #2d4049;
+      }
+
+      .mock-points li {
+        padding-left: 3.2mm;
+        text-indent: -3.2mm;
+        margin-bottom: 1mm;
+      }
+
+      .mock-points strong {
+        color: #004c61;
+      }
+
+      /* Page 3: 2-column mock grid + feature matrix */
+      .mock-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm;
+      }
+
+      .mock-card-v {
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 6px;
+        padding: 2.2mm;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mock-card-v .mock-frame {
+        margin-bottom: 1.6mm;
+      }
+
+      .mock-card-v .mock-title {
+        font-size: 8.6pt;
+        margin-bottom: 0.8mm;
+      }
+
+      .mock-card-v .mock-points {
+        font-size: 7.5pt;
+        line-height: 1.44;
+      }
+
+      .mock-card-v .mock-points li {
+        margin-bottom: 0.4mm;
+      }
+
+      .matrix-table {
+        font-size: 7.5pt;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        padding: 1.35mm 2.1mm;
+        line-height: 1.4;
+      }
+
+      .matrix-table td.col-area {
+        width: 17%;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .matrix-table td.col-screen {
+        width: 21%;
+        font-weight: 600;
+        color: #1a2b33;
+      }
+
+      .matrix-table td.col-detail {
+        width: 39%;
+        color: #2d4049;
+      }
+
+      .matrix-table td.col-effect {
+        width: 23%;
+        color: #004457;
+      }
+
+      /* Azure Architecture Strip (Page 3) */
+      .azure-strip {
+        margin-top: 2mm;
+        background: #f7fbfd;
+        border: 1px solid #c5d8e0;
+        border-left: 3.5px solid #005e78;
+        border-radius: 0 5px 5px 0;
+        padding: 1.8mm 2.8mm;
+      }
+
+      .azure-strip-title {
+        font-size: 7.9pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 1.1mm;
+      }
+
+      .azure-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2mm;
+      }
+
+      .azure-item {
+        background: #ffffff;
+        border: 1px solid #d5e8ee;
+        border-radius: 4px;
+        padding: 1.3mm 2mm;
+      }
+
+      .azure-item-k {
+        font-size: 7pt;
+        font-weight: 700;
+        color: #4f7482;
+        margin-bottom: 0.4mm;
+      }
+
+      .azure-item-v {
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: #004c61;
+        line-height: 1.3;
+      }
+
+      .azure-item-s {
+        font-size: 6.9pt;
+        color: #2d4049;
+        line-height: 1.32;
+        margin-top: 0.3mm;
+      }
+
+      /* Page 4: Roadmap, Estimate, Payment */
+      .roadmap-lead {
+        font-size: 8.7pt;
+        line-height: 1.58;
+        color: #1a2b33;
+        margin-bottom: 2.8mm;
+      }
+
+      .gantt th.col-time {
+        text-align: center;
+        width: 7.6%;
+        padding: 1.8mm 1mm;
+        font-size: 7.8pt;
+      }
+
+      .gantt td.col-task {
+        font-size: 8pt;
+        color: #1a2b33;
+        line-height: 1.4;
+        padding: 2.2mm 2.6mm;
+      }
+
+      .gantt td.col-cell {
+        text-align: center;
+        padding: 1.6mm 1.2mm;
+      }
+
+      .bar {
+        display: block;
+        height: 10px;
+        border-radius: 3px;
+        width: 100%;
+      }
+
+      .bar-main {
+        background: #0e7490;
+      }
+
+      .bar-soft {
+        background: #7fb6c7;
+      }
+
+      .bar-milestone {
+        background: #d97706;
+      }
+
+      .gantt-legend {
+        display: flex;
+        gap: 14px;
+        justify-content: flex-end;
+        margin-top: 1.8mm;
+        font-size: 7.6pt;
+        color: #4f7482;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend-swatch {
+        display: inline-block;
+        width: 14px;
+        height: 7px;
+        border-radius: 2px;
+      }
+
+      .estimate-table th.num,
+      .estimate-table td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .estimate-table th.center,
+      .estimate-table td.center {
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .estimate-table tr.total-row td {
+        background: #dcecf2;
+        font-weight: 700;
+        color: #004457;
+        font-size: 8.8pt;
+        padding-top: 2.4mm;
+        padding-bottom: 2.4mm;
+      }
+
+      .payment-table th.num,
+      .payment-table td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .payment-table tr.highlight-row td {
+        background: #eef6f9;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .note-box {
+        margin-top: 3.2mm;
+        background: #eef6f9;
+        border-left: 3.5px solid #005e78;
+        border-radius: 0 4px 4px 0;
+        padding: 2.8mm 3.6mm;
+        font-size: 8pt;
+        line-height: 1.62;
+        color: #2d4049;
+      }
+
+      .note-box strong {
+        color: #004c61;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: auto;
+        padding-top: 2.4mm;
+        border-top: 1px solid #c5d8e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8pt;
+        color: #4f7482;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== PAGE 1 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">JMA 審査関連システム ご提案・お見積資料</div>
+          <h1>審査報酬支払・組織請求 自動計算・照合システム</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年11月22日（有効期限：30日間）</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <p class="lead">
+        審査計画・見積書および審査員からの提出請求を
+        <strong>AA405（審査支払報酬基準）</strong>・<strong
+          >AA402（審査・登録標準料金表）</strong
+        >
+        に基づき自動計算・突合し、差戻し・承認・組織向け請求確定・会計CSV出力までを一貫効率化するシステムを
+        <strong>Microsoft Azure</strong> 上に構築します。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">お見積総額（一式・請負）</div>
+          <div class="kpi-value">600万円（税別）</div>
+          <div class="kpi-sub">税込 660万円 ／ 最終検収時一括</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">準拠規程・稼働基盤</div>
+          <div class="kpi-value">AA405 / AA402</div>
+          <div class="kpi-sub">Microsoft Azure 構築（Entra ID対応）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">標準構築期間</div>
+          <div class="kpi-value">着手から 4ヶ月</div>
+          <div class="kpi-sub">規程精査 → 実装 → 実データ並行検証</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">
+          1. 業務フロー（審査計画・見積 × 自動照合エンジン × 管理部門）
+        </h2>
+        <div class="flow">
+          <div class="step-card">
+            <div class="step-title">Step 1：計画・請求取込と自動突合</div>
+            <div class="step-body">
+              審査計画・見積書と審査員提出請求を取り込み、<strong>日当・各種手当・規程経路・6:30宿泊基準・税額</strong>を規程どおり自動計算し突合します。
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card">
+            <div class="step-title">Step 2：要対応トリアージ・差戻し</div>
+            <div class="step-body">
+              不一致・報告未提出・工数差の案件を優先抽出し、<strong>条項付き差戻し文面の自動生成</strong>や事前了承・実費調整・増工数合意を記録します。
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card step-final">
+            <div class="step-title">Step 3：一括承認・確定・CSV出力</div>
+            <div class="step-body">
+              規程一致案件を<strong>一括承認・請求確定</strong>し、支払期日・源泉預り額を含む<strong>会計取込用CSV</strong>および監査ログを出力します。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">2. 対象範囲・準拠規程（版30 完全対応）</h2>
+        <div class="scope-grid">
+          <div class="scope-box">
+            <div class="scope-heading">審査員への支払照合（AA405 版30）</div>
+            <ul class="scope-list">
+              <li>
+                ・① <strong>日当・複合規格</strong>（FSSC/JFS-C単独2規格扱い・当日中止半額）
+              </li>
+              <li>
+                ・② <strong>各種手当</strong>（リーダー・オブザーバー含人数・初回/複合/大型/サイト/報告書/リモート/GFSI月次加算）
+              </li>
+              <li>
+                ・③ <strong>旅費・宿泊判定</strong>（合理的経路・グリーン車/700km未満航空機/6:30前出発基準・昼食/ポイント除外）
+              </li>
+              <li>
+                ・④ <strong>税務・承認ゲート</strong>（インボイス経過措置7%/5%・個人源泉10.21%/20.42%・報告書類提出ゲート・支払期日）
+              </li>
+            </ul>
+          </div>
+          <div class="scope-box">
+            <div class="scope-heading">受審組織への請求照合（AA402 版30）</div>
+            <ul class="scope-list">
+              <li>
+                ・① <strong>審査料・諸経費</strong>（16万円/人日・申請料・従業員帯別基本料・既契約MS免除・食品特別諸経費）
+              </li>
+              <li>
+                ・② <strong>起点別旅費</strong>（関西2府4県＝大阪駅／その他＝神谷町駅・12:00出発きっぷ・往復割引601km）
+              </li>
+              <li>
+                ・③ <strong>宿泊・タクシー</strong>（徒歩1.2km以上タクシー・50km以上宿泊・シングル定額B 6,800円/泊 vs 実費）
+              </li>
+              <li>
+                ・④ <strong>見積突合・変更料</strong>（見積書との行ごと差分照合・日程変更／中止手数料の自動判定）
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          3. 主要なシステム機能（現場オペレーション・照合精度を反映）
+        </h2>
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th>機能項目</th>
+              <th>概要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① AA405/402 自動計算・突合</td>
+              <td>
+                審査計画の日程行から個人工数・チーム人数・請求工数を自動集計し、報酬・旅費・宿泊・税額・変更手数料を条項根拠付きで厳密に算出・照合します。
+              </td>
+            </tr>
+            <tr>
+              <td>② トリアージボード・差戻し文面生成</td>
+              <td>
+                要対応（差戻し・承認待ち・見積差あり）案件を優先表示。違反条項をまとめた差戻し通知文面の自動生成・コピーや、一致案件の一括承認／一括確定に対応します。
+              </td>
+            </tr>
+            <tr>
+              <td>③ 計画・見積連動および実費・履歴管理</td>
+              <td>
+                計画日程の工数増減や当日中止切替、領収書到着後の実費（宿泊・タクシー）更新を支払・請求へ即時再計算し、担当者・時刻付きで操作履歴を永続化します。
+              </td>
+            </tr>
+            <tr>
+              <td>④ シミュレーター・CSV・Azure基盤</td>
+              <td>
+                問い合わせに即答できるAA405/AA402リアルタイム試算画面、経理取込用UTF-8
+                CSV出力に加え、Microsoft Azure（Entra ID SSO・Azure
+                SQL・Blob証憑保管）上で安全に運用できます。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="footer">
+        <div>JMA 審査報酬支払・受審組織請求 自動計算・照合システム</div>
+        <div>1 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">JMA 審査関連システム ご提案・お見積資料</div>
+          <h1>画面モック＆業務オペレーション（1/2）</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年11月22日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">
+          4. 動作プロトタイプ画面（照合ボード・審査員支払照合・受審組織請求突合）
+        </h2>
+        <div class="mock-stack">
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img src="screenshots/01_dashboard.png" alt="照合ボード画面" />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">画面 ① ｜ トリアージ・一括処理</span>
+              <div class="mock-title">照合ボード（支払・請求 一元管理）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>KPIカード絞り込み</strong>：要対応・一括処理可・支払承認済（源泉預り額付）・請求確定済を集計表示しワンクリック抽出。
+                </li>
+                <li>
+                  ・<strong>差額と次アクション明示</strong>：各カードに請求差額／見積差額と「次にすべき対応」を優先順に表示。
+                </li>
+                <li>
+                  ・<strong>一括処理＆CSV出力</strong>：規程一致の未処理案件を一括承認／一括確定し、会計取込用CSVを即時出力。
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img
+                src="screenshots/02_payment_detail.png"
+                alt="審査員支払照合画面"
+              />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">画面 ② ｜ AA405 支払照合・差戻し</span>
+              <div class="mock-title">審査員支払詳細（自動突合・差戻し）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>規程額 vs 請求額の3列突合</strong>：報酬・交通・宿泊・昼食の差額と、経過措置7%・源泉10.21%控除後の振込提案額を可視化。
+                </li>
+                <li>
+                  ・<strong>逆算出発時刻＆条項指摘</strong>：開始時刻から逆算し「07:01出発→6:30基準で宿泊不要」等と条項付きで自動指摘。
+                </li>
+                <li>
+                  ・<strong>差戻し文面自動生成</strong>：違反根拠をまとめた通知文面をワンクリックコピーし、訂正再提出の再照合・承認まで完結。
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img
+                src="screenshots/03_billing_detail.png"
+                alt="受審組織請求照合画面"
+              />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">画面 ③ ｜ AA402 請求確定・見積突合</span>
+              <div class="mock-title">受審組織請求詳細（見積差分・実費）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>見積 vs 請求案の行ごと比較</strong>：基本計画工数と実績工数の差（例：+1.5人日＝+24万円）や変更手数料を明細単位で突合。
+                </li>
+                <li>
+                  ・<strong>起点別経路の自動判定</strong>：主幹事業所の都道府県から神谷町／大阪駅起点を自動切替し、50km宿泊・1.2kmタクシーを判定。
+                </li>
+                <li>
+                  ・<strong>合意メモ＆実費更新</strong>：増工数の合意メモを記録して確定・発行。領収書到着後の宿泊／タクシー実費変更も即時再計算。
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA 審査報酬支払・受審組織請求 自動計算・照合システム</div>
+        <div>2 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">JMA 審査関連システム ご提案・お見積資料</div>
+          <h1>画面モック＆機能一覧整理（2/2）</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年11月22日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">
+          5. 動作プロトタイプ画面（審査計画連動・規程シミュレーター）
+        </h2>
+        <div class="mock-pair">
+          <div class="mock-card-v">
+            <div class="mock-frame">
+              <img
+                src="screenshots/04_plan_detail.png"
+                alt="審査計画連動画面"
+              />
+            </div>
+            <span class="mock-badge">画面 ④ ｜ 計画・見積・支払 リアルタイム連動</span>
+            <div class="mock-title">審査計画詳細（工数増減・当日中止連動）</div>
+            <ul class="mock-points">
+              <li>
+                ・日程行の<strong>工数±0.5人日</strong>・<strong>当日中止切替</strong>を操作すると、連動する支払（当日中止半額等）と請求案を即時再計算。
+              </li>
+              <li>
+                ・オブザーバーを含むチーム人数、工数外除外、自宅〜組織の規程経路を自動集計。
+              </li>
+            </ul>
+          </div>
+
+          <div class="mock-card-v">
+            <div class="mock-frame">
+              <img
+                src="screenshots/05_simulator.png"
+                alt="規程シミュレーター画面"
+              />
+            </div>
+            <span class="mock-badge">画面 ⑤ ｜ 問い合わせ即答ツール</span>
+            <div class="mock-title">規程シミュレーター（AA405 / AA402）</div>
+            <ul class="mock-points">
+              <li>
+                ・審査員・営業からの事前問い合わせに対し、条件選択だけで<strong>手取り額・規程経路・6:30宿泊可否・税込請求額</strong>を即時試算。
+              </li>
+              <li>
+                ・FSSC/JFS-C単独2規格扱いや関西2府4県大阪起点など、誤りやすい例外ルールも自動反映。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">6. 全機能一覧整理（機能マトリクス）</h2>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>業務領域</th>
+              <th>画面・機能</th>
+              <th>主な自動判定・オペレーション機能</th>
+              <th>期待される業務効果</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-area">① トリアージ・<br />全体統制</td>
+              <td class="col-screen">照合ボード<br />検索・絞り込み・一括処理</td>
+              <td class="col-detail">
+                要対応／一括可／確定済のKPI集計、案件番号・審査員・組織・QSC横断検索、未処理優先ソート、一致案件の一括承認・一括請求確定
+              </td>
+              <td class="col-effect">
+                正常案件の確認工数を大幅圧縮し、例外案件に集中可能
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">② 審査員支払<br />（AA405 版30）</td>
+              <td class="col-screen">支払照合詳細<br />差戻し・承認・報告書ゲート</td>
+              <td class="col-detail">
+                役割×複合規格日当（FSSC/JFS-C 2規格・当日中止半額）、リーダー/大型/サイト/報告書/リモート/GFSI月次加算、6:30宿泊・グリーン車・700km航空機事前了承、インボイス経過措置7%/5%・個人源泉10.21%/20.42%、リーダー報告書提出ゲート、差戻し文面自動生成・再提出反映
+              </td>
+              <td class="col-effect">
+                規程解釈ミス・見落とし防止、差戻し連絡の標準化・迅速化
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">③ 受審組織請求<br />（AA402 版30）</td>
+              <td class="col-screen">請求照合詳細<br />見積差分・実費調整・発行</td>
+              <td class="col-detail">
+                審査料・申請料・従業員帯別基本料（既契約MS免除）・食品特別諸経費、関西大阪駅／その他神谷町駅起点・12:00出発きっぷ・往復割引601km・1.2kmタクシー・50km宿泊（定額B 6,800円 vs 実費）、変更・中止手数料、見積行ごと差分突合、合意メモ付確定・発行
+              </td>
+              <td class="col-effect">
+                見積差異の根拠説明を容易化し、請求漏れ・過請求をゼロ化
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">④ 文書連動管理</td>
+              <td class="col-screen">審査計画一覧・詳細<br />見積書一覧・詳細</td>
+              <td class="col-detail">
+                日程行からの本人実績・チーム人数・請求工数自動集計、工数±0.5人日／当日中止切替の支払・請求即時連動、定額諾否（A/B/C）に応じた見積発行要否判定・実績比較
+              </td>
+              <td class="col-effect">
+                計画変更時の二重入力・転記ミスを排除し整合性を担保
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">⑤ 問い合わせ支援</td>
+              <td class="col-screen">規程シミュレーター<br />（AA405 / AA402切替）</td>
+              <td class="col-detail">
+                役割・規格・人数・出発/到着駅・開始時刻・都道府県等を入力するだけで報酬手取り・経路・6:30前泊可否・請求見込額を即座に試算
+              </td>
+              <td class="col-effect">
+                電話・メールでの規程問い合わせへの属人化解消・即答化
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">⑥ 会計連携・<br />Azure内部統制</td>
+              <td class="col-screen">CSV出力API<br />Entra ID・監査ログ</td>
+              <td class="col-detail">
+                承認済支払CSV（振込額・源泉・支払期日）・請求データCSVのUTF-8
+                BOM付出力、Microsoft Entra ID によるSSO/権限管理、Azure SQL /
+                Blob 上への全操作履歴・証憑永続化
+              </td>
+              <td class="col-effect">
+                経理連携の自動化とAzure基準のセキュリティ・監査証跡保全
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="azure-strip">
+          <div class="azure-strip-title">
+            本番インフラ構成（Microsoft Azure ／ 東日本リージョン標準構成）
+          </div>
+          <div class="azure-grid">
+            <div class="azure-item">
+              <div class="azure-item-k">アプリ実行基盤</div>
+              <div class="azure-item-v">Azure App Service</div>
+              <div class="azure-item-s">Web画面・自動照合API・CSV出力（HTTPS常時暗号化）</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">データベース</div>
+              <div class="azure-item-v">Azure SQL Database</div>
+              <div class="azure-item-s">計画・見積・照合結果・監査ログ（自動バックアップ）</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">認証・権限管理</div>
+              <div class="azure-item-v">Microsoft Entra ID</div>
+              <div class="azure-item-s">既存アカウントSSO・管理部門／承認者ロール制御</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">証憑保管・監視</div>
+              <div class="azure-item-v">Blob Storage / Monitor</div>
+              <div class="azure-item-s">領収書・出力CSV保管、Key Vault機密管理・稼働監視</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA 審査報酬支払・受審組織請求 自動計算・照合システム</div>
+        <div>3 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">JMA 審査関連システム ご提案・お見積資料</div>
+          <h1>ロードマップ・お見積金額・お支払い条件</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年11月22日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">
+          7. ロードマップ（標準構築期間：着手から4ヶ月）
+        </h2>
+        <p class="roadmap-lead">
+          1ヶ月目に規程例外の精査とプロトタイプ合意を完了し、2〜3ヶ月目で自動計算エンジン・業務画面・CSV連携を実装。4ヶ月目に過去の実案件データによる並行検証を実施し、確実に本番稼働します。
+        </p>
+        <table class="gantt">
+          <thead>
+            <tr>
+              <th>工程</th>
+              <th class="col-time">1M<br />前半</th>
+              <th class="col-time">1M<br />後半</th>
+              <th class="col-time">2M<br />前半</th>
+              <th class="col-time">2M<br />後半</th>
+              <th class="col-time">3M<br />前半</th>
+              <th class="col-time">3M<br />後半</th>
+              <th class="col-time">4M<br />前半</th>
+              <th class="col-time">4M<br />後半</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-task">
+                ① 要件定義・AA405/402 規程ルール精査・画面プロトタイプ確定
+              </td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-milestone"></span></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ② 審査員支払（AA405）・組織請求（AA402）自動計算エンジン実装
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ③ 照合ボード・承認／差戻し・審査計画／見積連動ワークフロー構築
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ④ 規程シミュレーター・会計CSV出力・Azure基盤／Entra ID連携実装
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ⑤ 過去実データ並行検証・例外チューニング・Azure本番リリース
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-milestone"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="gantt-legend">
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #0e7490"></span
+            >主工程</span
+          >
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #7fb6c7"></span
+            >先行準備・結合調整</span
+          >
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #d97706"></span
+            >マイルストーン（設計合意／本番検収）</span
+          >
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">8. お見積金額・積算内訳（請負契約・一式）</h2>
+        <table class="estimate-table">
+          <thead>
+            <tr>
+              <th>積算項目</th>
+              <th class="center" style="width: 15%">想定工数（参考）</th>
+              <th class="num" style="width: 16%">基準単価（参考）</th>
+              <th class="num" style="width: 16%">金額（税別）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                1. 要件定義・AA405/AA402 規程ルール精査・画面プロトタイプ確定
+              </td>
+              <td class="center">1.0人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,000,000円</td>
+            </tr>
+            <tr>
+              <td>
+                2. AA405 審査員支払・旅費・宿泊・税額 自動計算／照合エンジン
+              </td>
+              <td class="center">1.2人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,200,000円</td>
+            </tr>
+            <tr>
+              <td>
+                3. AA402 受審組織請求・見積差分・起点旅費・変更手数料エンジン
+              </td>
+              <td class="center">1.0人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,000,000円</td>
+            </tr>
+            <tr>
+              <td>
+                4. 照合ボード・承認／差戻し・審査計画／見積連動ワークフロー画面
+              </td>
+              <td class="center">1.3人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,300,000円</td>
+            </tr>
+            <tr>
+              <td>
+                5. 規程シミュレーター・会計CSV出力・Azure基盤構築／Entra ID連携
+              </td>
+              <td class="center">0.8人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">800,000円</td>
+            </tr>
+            <tr>
+              <td>
+                6. 実データ並行検証・規程例外チューニング・結合試験・Azure本番リリース
+              </td>
+              <td class="center">0.7人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">700,000円</td>
+            </tr>
+            <tr class="total-row">
+              <td>合計（請負一式 ／ 税込 6,600,000円）</td>
+              <td class="center">6.0人月</td>
+              <td class="center">—</td>
+              <td class="num">6,000,000円</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">9. お支払い条件・前提事項</h2>
+        <table class="payment-table">
+          <thead>
+            <tr>
+              <th style="width: 24%">お支払い方法</th>
+              <th style="width: 20%">時期目安</th>
+              <th class="num" style="width: 16%">金額（税別）</th>
+              <th>対象成果物・検収条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>最終検収時 一括お支払い</td>
+              <td>着手4ヶ月目末</td>
+              <td class="num">6,000,000円</td>
+              <td>
+                全機能の本番リリース・過去実データ並行検証完了・最終検収書の受領時
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box">
+          ※
+          請負契約のため工数・単価は積算上の参考値です。ご予算枠や社内稟議に応じ、<strong>中間金を含む分割払いへの変更も柔軟に対応可能</strong>です。<br />
+          ※
+          本お見積りには<strong>Microsoft Azure 本番環境構築</strong>（Azure App
+          Service／Azure SQL Database／Azure Blob Storage／Microsoft Entra ID
+          連携）、規程計算ロジック（AA405版30／AA402版30）、初期マスタ設定およびCSV出力連携を含みます。Microsoft
+          Azure の月額利用実費、外部経路検索API（駅すぱあとWebサービス等）の月額利用料、稼働後の保守および規程改定対応費は別途となります。
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA 審査報酬支払・受審組織請求 自動計算・照合システム</div>
+        <div>4 / 4</div>
+      </footer>
+    </div>
+  </body>
+</html>

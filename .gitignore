@@ -1,0 +1,14 @@
+node_modules
+dist
+.vite
+.vitest
+.void
+.cloudflare
+.void-wrangler.jsonc
+.wrangler
+.data
+.env
+.DS_Store
+*.local
+.env.*
+*.tsbuildinfo

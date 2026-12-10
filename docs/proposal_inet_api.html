@@ -1,0 +1,1218 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      ご提案・お見積書｜アイネット連携 審査報酬・組織請求 チェックAPI
+    </title>
+    <style>
+      @page {
+        size: A4 portrait;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        background: #ffffff;
+        color: #1a2b33;
+        font-family:
+          'Yu Gothic UI', 'YuGothic', 'Hiragino Kaku Gothic ProN', 'Meiryo',
+          sans-serif;
+        font-size: 9pt;
+        line-height: 1.5;
+      }
+
+      .page {
+        position: relative;
+        width: 210mm;
+        height: 297mm;
+        padding: 12mm 14mm 11mm 14mm;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+        break-after: page;
+        overflow: hidden;
+      }
+
+      .page:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      /* Header */
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        padding-bottom: 2.8mm;
+        border-bottom: 1.8px solid #005e78;
+        margin-bottom: 3.6mm;
+      }
+
+      .header-left .eyebrow {
+        font-size: 8.4pt;
+        font-weight: 700;
+        color: #005e78;
+        letter-spacing: 0.02em;
+        margin-bottom: 1mm;
+      }
+
+      .header-left h1 {
+        font-size: 15.6pt;
+        font-weight: 700;
+        color: #004457;
+        line-height: 1.22;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+
+      .header-right {
+        text-align: right;
+        font-size: 8.2pt;
+        color: #4f7482;
+        line-height: 1.48;
+        white-space: nowrap;
+        padding-left: 3mm;
+      }
+
+      /* Lead */
+      .lead {
+        font-size: 8.8pt;
+        line-height: 1.62;
+        color: #1a2b33;
+        margin-bottom: 3.8mm;
+      }
+
+      .lead strong {
+        color: #004457;
+        font-weight: 700;
+      }
+
+      /* KPI Cards */
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 3.5mm;
+        margin-bottom: 4.2mm;
+      }
+
+      .kpi-card {
+        background: #f7fbfd;
+        border: 1px solid #c5d8e0;
+        border-radius: 5px;
+        padding: 2.8mm 3.8mm;
+      }
+
+      .kpi-label {
+        font-size: 7.9pt;
+        color: #4f7482;
+        font-weight: 600;
+        margin-bottom: 0.8mm;
+      }
+
+      .kpi-value {
+        font-size: 13.2pt;
+        font-weight: 700;
+        color: #004c61;
+        line-height: 1.25;
+        margin-bottom: 0.8mm;
+      }
+
+      .kpi-sub {
+        font-size: 7.7pt;
+        color: #4f7482;
+      }
+
+      /* Section Heading */
+      .section {
+        margin-bottom: 4mm;
+      }
+
+      .section-title {
+        background: #eef6f9;
+        border-left: 3.5px solid #005e78;
+        padding: 1.6mm 3.2mm;
+        font-size: 10.2pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 2.6mm;
+      }
+
+      /* Step Flow */
+      .flow {
+        display: grid;
+        grid-template-columns: 1fr 18px 1fr 18px 1fr;
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .step-card {
+        background: #eef6f9;
+        border: 1.4px solid #005e78;
+        border-radius: 6px;
+        padding: 3.2mm 3.5mm;
+      }
+
+      .step-card.step-final {
+        background: #fbfefe;
+        border-width: 1px;
+      }
+
+      .step-title {
+        font-size: 8.8pt;
+        font-weight: 700;
+        color: #004c61;
+        margin-bottom: 1.5mm;
+      }
+
+      .step-body {
+        font-size: 8.1pt;
+        line-height: 1.56;
+        color: #1a2b33;
+      }
+
+      .step-body strong {
+        color: #004457;
+        font-weight: 700;
+      }
+
+      .flow-arrow {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #005e78;
+        font-size: 11pt;
+        font-weight: 700;
+      }
+
+      /* Scope 2-col */
+      .scope-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm;
+      }
+
+      .scope-box {
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 5px;
+        padding: 3.1mm 3.8mm;
+      }
+
+      .scope-heading {
+        font-size: 8.8pt;
+        font-weight: 700;
+        color: #004c61;
+        margin-bottom: 1.6mm;
+      }
+
+      .scope-list {
+        list-style: none;
+        font-size: 8pt;
+        line-height: 1.58;
+        color: #2d4049;
+      }
+
+      .scope-list li {
+        margin-bottom: 0.7mm;
+      }
+
+      .scope-list strong {
+        color: #1a2b33;
+        font-weight: 700;
+      }
+
+      /* Standard Table */
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.2pt;
+      }
+
+      th,
+      td {
+        border: 1px solid #c5d8e0;
+        padding: 2mm 2.8mm;
+        vertical-align: middle;
+      }
+
+      thead th {
+        background: #005e78;
+        color: #ffffff;
+        font-weight: 700;
+        text-align: left;
+        border-color: #0a738f;
+        font-size: 8.2pt;
+      }
+
+      tbody tr:nth-child(even) {
+        background: #f7fbfd;
+      }
+
+      tbody tr:nth-child(odd) {
+        background: #ffffff;
+      }
+
+      .feature-table td:first-child {
+        width: 31%;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .feature-table td:last-child {
+        line-height: 1.54;
+        color: #1a2b33;
+      }
+
+      /* Mock Showcase Cards (Page 2: 3 rows) */
+      .mock-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 3.8mm;
+      }
+
+      .mock-row {
+        display: grid;
+        grid-template-columns: 112mm 1fr;
+        gap: 3.5mm;
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 6px;
+        padding: 2.8mm;
+        align-items: stretch;
+      }
+
+      .mock-frame {
+        border: 1px solid #b8d0d9;
+        border-radius: 4px;
+        overflow: hidden;
+        background: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .mock-frame img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .mock-desc {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .mock-badge {
+        display: inline-block;
+        align-self: flex-start;
+        background: #005e78;
+        color: #ffffff;
+        font-size: 7.2pt;
+        font-weight: 700;
+        padding: 0.6mm 2mm;
+        border-radius: 3px;
+        margin-bottom: 1.3mm;
+      }
+
+      .mock-title {
+        font-size: 9.2pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 1.4mm;
+        line-height: 1.3;
+      }
+
+      .mock-points {
+        list-style: none;
+        font-size: 7.9pt;
+        line-height: 1.52;
+        color: #2d4049;
+      }
+
+      .mock-points li {
+        padding-left: 3.2mm;
+        text-indent: -3.2mm;
+        margin-bottom: 1mm;
+      }
+
+      .mock-points strong {
+        color: #004c61;
+      }
+
+      /* Page 3: 2-column mock grid + feature matrix + Azure strip */
+      .mock-pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5mm;
+      }
+
+      .mock-card-v {
+        background: #fbfefe;
+        border: 1px solid #c5d8e0;
+        border-radius: 6px;
+        padding: 2.2mm;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .mock-card-v .mock-frame {
+        margin-bottom: 1.6mm;
+      }
+
+      .mock-card-v .mock-title {
+        font-size: 8.6pt;
+        margin-bottom: 0.8mm;
+      }
+
+      .mock-card-v .mock-points {
+        font-size: 7.5pt;
+        line-height: 1.44;
+      }
+
+      .mock-card-v .mock-points li {
+        margin-bottom: 0.4mm;
+      }
+
+      .matrix-table {
+        font-size: 7.5pt;
+      }
+
+      .matrix-table th,
+      .matrix-table td {
+        padding: 1.35mm 2.1mm;
+        line-height: 1.4;
+      }
+
+      .matrix-table td.col-area {
+        width: 17%;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .matrix-table td.col-screen {
+        width: 21%;
+        font-weight: 600;
+        color: #1a2b33;
+      }
+
+      .matrix-table td.col-detail {
+        width: 39%;
+        color: #2d4049;
+      }
+
+      .matrix-table td.col-effect {
+        width: 23%;
+        color: #004457;
+      }
+
+      /* Azure Architecture Strip (Page 3) */
+      .azure-strip {
+        margin-top: 2mm;
+        background: #f7fbfd;
+        border: 1px solid #c5d8e0;
+        border-left: 3.5px solid #005e78;
+        border-radius: 0 5px 5px 0;
+        padding: 1.8mm 2.8mm;
+      }
+
+      .azure-strip-title {
+        font-size: 7.9pt;
+        font-weight: 700;
+        color: #004457;
+        margin-bottom: 1.1mm;
+      }
+
+      .azure-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2mm;
+      }
+
+      .azure-item {
+        background: #ffffff;
+        border: 1px solid #d5e8ee;
+        border-radius: 4px;
+        padding: 1.3mm 2mm;
+      }
+
+      .azure-item-k {
+        font-size: 7pt;
+        font-weight: 700;
+        color: #4f7482;
+        margin-bottom: 0.4mm;
+      }
+
+      .azure-item-v {
+        font-size: 7.5pt;
+        font-weight: 700;
+        color: #004c61;
+        line-height: 1.3;
+      }
+
+      .azure-item-s {
+        font-size: 6.9pt;
+        color: #2d4049;
+        line-height: 1.32;
+        margin-top: 0.3mm;
+      }
+
+      /* Page 4: Roadmap, Estimate, Payment */
+      .roadmap-lead {
+        font-size: 8.7pt;
+        line-height: 1.58;
+        color: #1a2b33;
+        margin-bottom: 2.8mm;
+      }
+
+      .gantt th.col-time {
+        text-align: center;
+        width: 8.4%;
+        padding: 1.8mm 1mm;
+        font-size: 7.8pt;
+      }
+
+      .gantt td.col-task {
+        font-size: 8pt;
+        color: #1a2b33;
+        line-height: 1.4;
+        padding: 2.2mm 2.6mm;
+      }
+
+      .gantt td.col-cell {
+        text-align: center;
+        padding: 1.6mm 1.2mm;
+      }
+
+      .bar {
+        display: block;
+        height: 10px;
+        border-radius: 3px;
+        width: 100%;
+      }
+
+      .bar-main {
+        background: #0e7490;
+      }
+
+      .bar-soft {
+        background: #7fb6c7;
+      }
+
+      .bar-milestone {
+        background: #d97706;
+      }
+
+      .gantt-legend {
+        display: flex;
+        gap: 14px;
+        justify-content: flex-end;
+        margin-top: 1.8mm;
+        font-size: 7.6pt;
+        color: #4f7482;
+      }
+
+      .legend-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .legend-swatch {
+        display: inline-block;
+        width: 14px;
+        height: 7px;
+        border-radius: 2px;
+      }
+
+      .estimate-table th.num,
+      .estimate-table td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .estimate-table th.center,
+      .estimate-table td.center {
+        text-align: center;
+        white-space: nowrap;
+      }
+
+      .estimate-table tr.total-row td {
+        background: #dcecf2;
+        font-weight: 700;
+        color: #004457;
+        font-size: 8.8pt;
+        padding-top: 2.4mm;
+        padding-bottom: 2.4mm;
+      }
+
+      .payment-table th.num,
+      .payment-table td.num {
+        text-align: right;
+        white-space: nowrap;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .payment-table tr.highlight-row td {
+        background: #eef6f9;
+        font-weight: 700;
+        color: #004c61;
+      }
+
+      .note-box {
+        margin-top: 3.2mm;
+        background: #eef6f9;
+        border-left: 3.5px solid #005e78;
+        border-radius: 0 4px 4px 0;
+        padding: 2.8mm 3.6mm;
+        font-size: 7.9pt;
+        line-height: 1.62;
+        color: #2d4049;
+      }
+
+      .note-box strong {
+        color: #004c61;
+      }
+
+      /* Footer */
+      .footer {
+        margin-top: auto;
+        padding-top: 2.4mm;
+        border-top: 1px solid #c5d8e0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 8pt;
+        color: #4f7482;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== PAGE 1 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">
+            JMA 審査関連システム ご提案・お見積資料（アイネット連携 API型）
+          </div>
+          <h1>審査報酬支払・組織請求 チェックAPI</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年12月2日（有効期限：30日間）</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <p class="lead">
+        既存業務システム「<strong>アイネット</strong>」に対し、<strong>AA405（審査支払報酬基準）</strong>・<strong>AA402（審査・登録標準料金表）</strong>に基づく自動計算・照合機能を<strong>Microsoft Azure 上の API</strong>として提供します。開発・精度検証用のフロント画面も整備し、運用開始後も規程シミュレーターとして活用可能です。
+      </p>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">お見積総額（一式・請負）</div>
+          <div class="kpi-value">550万円（税別）</div>
+          <div class="kpi-sub">税込 605万円 ／ 最終検収時一括</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">提供形態・稼働基盤</div>
+          <div class="kpi-value">API ＋ 検証UI</div>
+          <div class="kpi-sub">Microsoft Azure（ステートレスAPI構成）</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">標準構築期間</div>
+          <div class="kpi-value">着手から 3.5ヶ月</div>
+          <div class="kpi-sub">I/F設計 → API開発 → 連携データ検証・結合試験</div>
+        </div>
+      </div>
+
+      <section class="section">
+        <h2 class="section-title">
+          1. システム連携フロー（アイネット × Azure チェックAPI）
+        </h2>
+        <div class="flow">
+          <div class="step-card">
+            <div class="step-title">Step 1：アイネットからAPI呼出</div>
+            <div class="step-body">
+              アイネット上の審査計画・見積・審査員請求データを、HTTPS API経由でリアルタイム送信します。
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card">
+            <div class="step-title">Step 2：規程計算・照合</div>
+            <div class="step-body">
+              AA405/AA402の規程計算に加え、<strong>入力された朝食・ポイント充当額の控除判定</strong>と見積との行ごと照合を実行します。
+            </div>
+          </div>
+          <div class="flow-arrow">→</div>
+          <div class="step-card step-final">
+            <div class="step-title">Step 3：照合結果をアイネットへ返却</div>
+            <div class="step-body">
+              規程額・差額・違反条項・支払期日・確認事項をJSON返却。<strong>承認・差戻し・会計連携は既存のアイネット画面</strong>でそのまま完結します。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          2. API提供範囲・準拠規程（AA405 / AA402 版30）
+        </h2>
+        <div class="scope-grid">
+          <div class="scope-box">
+            <div class="scope-heading">審査員支払チェックAPI（AA405 版30）</div>
+            <ul class="scope-list">
+              <li>
+                ・① <strong>日当・手当</strong>（FSSC/JFS-C単独2規格・当日中止半額・リーダー/大型/サイト/報告書/リモート/GFSI月次加算）
+              </li>
+              <li>
+                ・② <strong>経路・宿泊判定</strong>（合理的経路・グリーン車・700km未満航空機・6:30前出発基準・昼食/ポイント除外）
+              </li>
+              <li>
+                ・③ <strong>税務・承認ゲート</strong>（インボイス経過措置7%/5%・個人源泉10.21%/20.42%・報告書類提出ゲート・支払期日）
+              </li>
+              <li>
+                ・④ <strong>領収書記載額の控除判定</strong>（朝食・ポイント充当の除外、領収書添付の有無による承認可否）
+              </li>
+            </ul>
+          </div>
+          <div class="scope-box">
+            <div class="scope-heading">受審組織請求チェックAPI（AA402 版30）</div>
+            <ul class="scope-list">
+              <li>
+                ・① <strong>審査料・諸経費</strong>（16万円/人日・申請料・従業員帯別基本料・既契約MS免除・食品特別諸経費）
+              </li>
+              <li>
+                ・② <strong>起点別旅費</strong>（関西2府4県＝大阪駅／その他＝神谷町駅・12:00出発きっぷ・往復割引601km）
+              </li>
+              <li>
+                ・③ <strong>宿泊・タクシー</strong>（徒歩1.2km以上タクシー・50km以上宿泊・シングル定額B 6,800円/泊 vs 実費）
+              </li>
+              <li>
+                ・④ <strong>見積突合・変更料</strong>（見積明細との行ごと差分照合・日程変更／中止手数料の自動判定・確認ポイント返却）
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">
+          3. 主要なAPI機能および検証用フロントの位置づけ
+        </h2>
+        <table class="feature-table">
+          <thead>
+            <tr>
+              <th>機能項目</th>
+              <th>概要</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>① AA405/402 自動計算・照合API</td>
+              <td>
+                アイネットから受け取る構造化データに対し、規程額・請求差額・違反条項・支払期日・見積差分を高速かつ決定論的に算出しJSONで返却します。
+              </td>
+            </tr>
+            <tr>
+              <td>② 連携データ検証・境界条件テスト</td>
+              <td>
+                アイネット経由で受け取るデータの項目対応・コード変換を確認するとともに、過去の実案件データを一括投入して規程額を再計算し、境界条件を受入試験します。外部システム連携に伴い必要となる検証です。
+              </td>
+            </tr>
+            <tr>
+              <td>③ 動作確認・精度検証用フロントUI</td>
+              <td>
+                開発中のロジック検証・先方レビュー用として操作可能な検証フロントを構築。本番稼働後も管理部門の「テスト試算・規程シミュレーター」として継続利用できます。
+              </td>
+            </tr>
+            <tr>
+              <td>④ ステートレス Azure API基盤</td>
+              <td>
+                伝票や個人情報を長期保存しないステートレス設計をMicrosoft Azure上に構築。Azure API ManagementによるIP制限・認証制御で既存アイネットと安全に連携します。
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <footer class="footer">
+        <div>JMA アイネット連携 審査報酬・組織請求 チェックAPI</div>
+        <div>1 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 2 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">
+            JMA 審査関連システム ご提案・お見積資料（アイネット連携 API型）
+          </div>
+          <h1>検証用フロント＆APIチェック出力イメージ（1/2）</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年12月2日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">
+          4. 動作確認・精度検証用フロント画面（APIの照合ロジック・返却項目を可視化）
+        </h2>
+        <div class="mock-stack">
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img src="screenshots/01_dashboard.png" alt="照合ボード画面" />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">検証画面 ① ｜ 一括検証・トリアージ確認</span>
+              <div class="mock-title">照合結果一覧（API一括テスト確認）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>判定区分の一覧確認</strong>：アイネット連携前の実データ検証で、差戻し・承認待ち・一致の判定結果を一覧で目視確認。
+                </li>
+                <li>
+                  ・<strong>差額・指摘サマリー</strong>：各テスト案件の請求差額／見積差額とAPIが返す「次アクション」を即時確認可能。
+                </li>
+                <li>
+                  ・<strong>アイネット組込の設計参照</strong>：アイネット画面側へ表示するステータス・バッジ・アラート項目の仕様確認に活用。
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img
+                src="screenshots/02_payment_detail.png"
+                alt="審査員支払照合画面"
+              />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">検証画面 ② ｜ AA405 支払チェックAPI</span>
+              <div class="mock-title">審査員支払チェック結果（規程額・差戻し文案）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>規程額 vs 提出請求の突合</strong>：報酬・交通・宿泊・昼食の差額と、経過措置7%・源泉10.21%控除後の振込提案額を検証。
+                </li>
+                <li>
+                  ・<strong>逆算出発時刻＆控除判定</strong>：開始時刻から6:30宿泊基準を自動判定し、入力された朝食・ポイント充当額の控除もチェック。
+                </li>
+                <li>
+                  ・<strong>差戻し文面の定型生成</strong>：違反条項をまとめた審査員向け差戻し文案を、規程条項ベースの定型文としてAPIレスポンスに含めて返却。
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mock-row">
+            <div class="mock-frame">
+              <img
+                src="screenshots/03_billing_detail.png"
+                alt="受審組織請求照合画面"
+              />
+            </div>
+            <div class="mock-desc">
+              <span class="mock-badge">検証画面 ③ ｜ AA402 請求チェックAPI</span>
+              <div class="mock-title">受審組織請求チェック結果（見積差分・起点判定）</div>
+              <ul class="mock-points">
+                <li>
+                  ・<strong>見積 vs 実績の行ごと突合</strong>：基本計画工数と実績工数の差（例：+1.5人日＝+24万円）や変更手数料を明細単位で検出。
+                </li>
+                <li>
+                  ・<strong>起点別経路の自動判定</strong>：主幹事業所の都道府県から神谷町／大阪駅起点を自動切替し、50km宿泊・1.2kmタクシーを判定。
+                </li>
+                <li>
+                  ・<strong>確認事項の構造化返却</strong>：アイネット側の請求確定画面で担当者へ提示すべき確認アラートをJSONで返却。
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA アイネット連携 審査報酬・組織請求 チェックAPI</div>
+        <div>2 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 3 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">
+            JMA 審査関連システム ご提案・お見積資料（アイネット連携 API型）
+          </div>
+          <h1>検証用フロント＆機能一覧・Azure構成（2/2）</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年12月2日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">
+          5. 動作確認・問い合わせ即答用フロント画面（計画連動テスト・規程シミュレーター）
+        </h2>
+        <div class="mock-pair">
+          <div class="mock-card-v">
+            <div class="mock-frame">
+              <img
+                src="screenshots/04_plan_detail.png"
+                alt="審査計画連動画面"
+              />
+            </div>
+            <span class="mock-badge">検証画面 ④ ｜ 境界条件テスト</span>
+            <div class="mock-title">計画条件変更テスト（工数増減・当日中止）</div>
+            <ul class="mock-points">
+              <li>
+                ・日程行の<strong>工数±0.5人日</strong>・<strong>当日中止切替</strong>を画面上で試し、APIの半額計算・手当判定の挙動を即時検証。
+              </li>
+              <li>
+                ・オブザーバー含むチーム人数や工数外除外など、複雑な境界ケースの受入試験に活用。
+              </li>
+            </ul>
+          </div>
+
+          <div class="mock-card-v">
+            <div class="mock-frame">
+              <img
+                src="screenshots/05_simulator.png"
+                alt="規程シミュレーター画面"
+              />
+            </div>
+            <span class="mock-badge">検証画面 ⑤ ｜ 本番後も活用可能</span>
+            <div class="mock-title">規程シミュレーター（AA405 / AA402）</div>
+            <ul class="mock-points">
+              <li>
+                ・稼働後も管理部門が任意条件を入力し、<strong>手取り額・規程経路・6:30宿泊可否・税込請求額</strong>を即座に試算可能。
+              </li>
+              <li>
+                ・審査員・営業からの事前問い合わせ対応ツールとしてそのまま継続利用できます。
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" style="margin-bottom: 0">
+        <h2 class="section-title">
+          6. API機能一覧整理および Azure インフラ構成
+        </h2>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th>提供レイヤー</th>
+              <th>エンドポイント／機能</th>
+              <th>主な処理内容・自動判定ルール</th>
+              <th>アイネット連携での役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-area">① AA405<br />支払チェックAPI</td>
+              <td class="col-screen">POST /api/v1/check/payment</td>
+              <td class="col-detail">
+                役割×複合規格日当（FSSC/JFS-C 2規格・当日中止半額）、リーダー/大型/サイト/報告書/リモート/GFSI月次加算、6:30宿泊・グリーン車・700km航空機、朝食・ポイント充当の控除、インボイス7%/5%・個人源泉10.21%/20.42%、報告書提出ゲート、支払期日算出
+              </td>
+              <td class="col-effect">
+                規程額・請求差額・違反条項・支払可否をJSON返却
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">② AA402<br />請求チェックAPI</td>
+              <td class="col-screen">POST /api/v1/check/billing</td>
+              <td class="col-detail">
+                審査料・申請料・従業員帯別基本料（既契約MS免除）・食品特別諸経費、関西大阪駅／その他神谷町駅起点・12:00出発きっぷ・往復割引601km・1.2kmタクシー・50km宿泊（定額B 6,800円 vs 実費）、変更・中止手数料、見積行ごと差分突合
+              </td>
+              <td class="col-effect">
+                請求明細案・見積差額・確認アラートをJSON返却
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">③ 連携データ検証<br />・境界条件テスト</td>
+              <td class="col-screen">検証UI（テスト投入）<br />過去実データ一括照合</td>
+              <td class="col-detail">
+                アイネット連携データの項目対応・コード変換の確認、過去実案件データの一括再計算と差分一覧出力、工数±0.5人日・当日中止・6:30基準・起点切替などの境界条件テスト
+              </td>
+              <td class="col-effect">
+                アイネットとの連携データの整合を本番前に確認し、結合時の差異を削減
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">④ 検証用フロント<br />（兼シミュレーター）</td>
+              <td class="col-screen">検証コンソール画面<br />AA405/402 シミュレーター</td>
+              <td class="col-detail">
+                テストケース投入・APIレスポンス可視化・境界条件テスト（工数変更／当日中止）、および稼働後の管理部門向けリアルタイム規程試算画面（本番DB・承認フローを持たない軽量構成）
+              </td>
+              <td class="col-effect">
+                開発時の受入試験を効率化し、稼働後も問い合わせ即答に活用
+              </td>
+            </tr>
+            <tr>
+              <td class="col-area">⑤ I/F仕様・<br />セキュリティ統制</td>
+              <td class="col-screen">OpenAPI仕様書<br />API認証・監査ログ</td>
+              <td class="col-detail">
+                アイネットとのコードマッピング仕様策定、APIキー／Entra ID認証・IP制限、ステートレス処理（伝票・個人情報の長期非保持）、処理メトリクス・エラー監視
+              </td>
+              <td class="col-effect">
+                既存アイネットへの安全・疎結合な組み込みを実現
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="azure-strip">
+          <div class="azure-strip-title">
+            本番インフラ構成（Microsoft Azure ／ 東日本リージョン・ステートレスAPI構成）
+          </div>
+          <div class="azure-grid">
+            <div class="azure-item">
+              <div class="azure-item-k">APIゲートウェイ</div>
+              <div class="azure-item-v">Azure API Management</div>
+              <div class="azure-item-s">アイネット専用IP制限・API認証・レート制御</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">API・検証UI実行</div>
+              <div class="azure-item-v">Azure Container Apps</div>
+              <div class="azure-item-s">AA405/402計算エンジン・検証コンソール（HTTPS）</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">機密管理</div>
+              <div class="azure-item-v">Azure Key Vault</div>
+              <div class="azure-item-s">APIキー・アイネット接続情報の安全管理</div>
+            </div>
+            <div class="azure-item">
+              <div class="azure-item-k">監視</div>
+              <div class="azure-item-v">Azure Monitor</div>
+              <div class="azure-item-s">稼働監視・エラー通知・ステートレス非保持設計</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA アイネット連携 審査報酬・組織請求 チェックAPI</div>
+        <div>3 / 4</div>
+      </footer>
+    </div>
+
+    <!-- ==================== PAGE 4 ==================== -->
+    <div class="page">
+      <header class="header">
+        <div class="header-left">
+          <div class="eyebrow">
+            JMA 審査関連システム ご提案・お見積資料（アイネット連携 API型）
+          </div>
+          <h1>ロードマップ・お見積金額・お支払い条件</h1>
+        </div>
+        <div class="header-right">
+          <div>2026年12月2日</div>
+          <div>一般社団法人日本能率協会 様</div>
+        </div>
+      </header>
+
+      <section class="section">
+        <h2 class="section-title">
+          7. ロードマップ（標準構築期間：着手から3.5ヶ月）
+        </h2>
+        <p class="roadmap-lead">
+          1ヶ月目でAA405/AA402規程精査とアイネット連携I/F（OpenAPI仕様）を確定し、2〜3ヶ月目でチェックAPI・検証用フロント・Azure API基盤を実装。3ヶ月目後半〜4ヶ月目前半でアイネット連携データの検証（境界条件テスト含む）およびアイネット側との結合試験を支援し、本番稼働します。
+        </p>
+        <table class="gantt">
+          <thead>
+            <tr>
+              <th>工程</th>
+              <th class="col-time">1M<br />前半</th>
+              <th class="col-time">1M<br />後半</th>
+              <th class="col-time">2M<br />前半</th>
+              <th class="col-time">2M<br />後半</th>
+              <th class="col-time">3M<br />前半</th>
+              <th class="col-time">3M<br />後半</th>
+              <th class="col-time">4M<br />前半</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-task">
+                ① 要件定義・AA405/402 規程精査・アイネット連携I/F（OpenAPI）確定
+              </td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-milestone"></span></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ② AA405 支払チェックAPI・AA402 請求チェックAPI 実装
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ③ 動作確認・検証用フロント（兼シミュレーター）＋ Azure API基盤構築
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-soft"></span></td>
+              <td class="col-cell"></td>
+            </tr>
+            <tr>
+              <td class="col-task">
+                ④ アイネット連携データ検証（境界条件テスト含む）・結合試験支援・Azure本番リリース
+              </td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"></td>
+              <td class="col-cell"><span class="bar bar-main"></span></td>
+              <td class="col-cell"><span class="bar bar-milestone"></span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="gantt-legend">
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #0e7490"></span
+            >主工程</span
+          >
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #7fb6c7"></span
+            >先行準備・結合調整</span
+          >
+          <span class="legend-item"
+            ><span class="legend-swatch" style="background: #d97706"></span
+            >マイルストーン（I/F確定／本番検収）</span
+          >
+        </div>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">8. お見積金額・積算内訳（請負契約・一式）</h2>
+        <table class="estimate-table">
+          <thead>
+            <tr>
+              <th>積算項目</th>
+              <th class="center" style="width: 15%">想定工数（参考）</th>
+              <th class="num" style="width: 16%">基準単価（参考）</th>
+              <th class="num" style="width: 16%">金額（税別）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                1. 要件定義・AA405/AA402 規程ルール精査・アイネットI/F設計
+              </td>
+              <td class="center">1.1人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,100,000円</td>
+            </tr>
+            <tr>
+              <td>
+                2. AA405 審査員支払・旅費・宿泊・税額 チェックAPI 実装
+              </td>
+              <td class="center">1.2人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,200,000円</td>
+            </tr>
+            <tr>
+              <td>
+                3. AA402 受審組織請求・見積差分・起点旅費 チェックAPI 実装
+              </td>
+              <td class="center">0.9人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">900,000円</td>
+            </tr>
+            <tr>
+              <td>
+                4. 動作確認・検証用フロント（兼シミュレーター）＋ Azure API基盤構築
+              </td>
+              <td class="center">0.7人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">700,000円</td>
+            </tr>
+            <tr>
+              <td>
+                5. アイネット連携データ検証（境界条件テスト含む）・結合試験支援・Azure本番リリース
+              </td>
+              <td class="center">1.6人月</td>
+              <td class="num">1,000,000円</td>
+              <td class="num">1,600,000円</td>
+            </tr>
+            <tr class="total-row">
+              <td>合計（請負一式 ／ 税込 6,050,000円）</td>
+              <td class="center">5.5人月</td>
+              <td class="center">—</td>
+              <td class="num">5,500,000円</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="section">
+        <h2 class="section-title">9. お支払い条件・責任分界・前提事項</h2>
+        <table class="payment-table">
+          <thead>
+            <tr>
+              <th style="width: 24%">お支払い方法</th>
+              <th style="width: 20%">時期目安</th>
+              <th class="num" style="width: 16%">金額（税別）</th>
+              <th>対象成果物・検収条件</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="highlight-row">
+              <td>最終検収時 一括お支払い</td>
+              <td>着手3.5ヶ月目末</td>
+              <td class="num">5,500,000円</td>
+              <td>
+                チェックAPI本番リリース・検証用フロント納品・結合検証完了時
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="note-box">
+          ※
+          請負契約のため工数・単価は積算上の参考値です。ご予算枠に応じ、<strong>中間金を含む分割払いへの変更も柔軟に対応可能</strong>です。<br />
+          ※
+          <strong>責任分界</strong>：本お見積りにはチェックAPI本体・OpenAPI仕様書・検証用フロント・Microsoft
+          Azure環境構築・結合試験支援を含みます。<strong>既存「アイネット」側の画面改修およびAPI呼び出し実装はアイネット保守ベンダー様にて別途対応</strong>となります。<br />
+          ※
+          Microsoft Azure の従量利用実費、外部経路検索API（駅すぱあとWebサービス等）の月額利用料、稼働後の保守・規程改定対応費は別途となります。
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div>JMA アイネット連携 審査報酬・組織請求 チェックAPI</div>
+        <div>4 / 4</div>
+      </footer>
+    </div>
+  </body>
+</html>
